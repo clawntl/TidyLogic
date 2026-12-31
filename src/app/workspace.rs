@@ -4,12 +4,13 @@
 use super::{default_name, renumber, App};
 use crate::analysers::{Instance, Saved};
 use crate::capture::TriggerKind;
-use crate::theme;
-use egui::Ui;
+use crate::{look, settings};
+use eframe::egui::{self, Ui};
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 
 const EXT: &str = "olworkspace";
+/// From when the app was called Open Logic. Never change it: files that people have say so.
 const FORMAT: &str = "open-logic-workspace";
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -32,20 +33,20 @@ struct Workspace {
 }
 
 fn folder() -> PathBuf {
-    theme::config_dir().join("workspaces")
+    settings::folder().join("workspaces")
 }
 fn last_file() -> PathBuf {
-    theme::config_dir().join(format!("last.{EXT}"))
+    settings::folder().join(format!("last.{EXT}"))
 }
 
 fn read(path: &Path) -> Result<Workspace, String> {
     let s = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
     let w: Workspace = serde_json::from_str(&s).map_err(|e| format!("Not a workspace file: {e}"))?;
     if w.format != FORMAT {
-        return Err("Not an Open Logic workspace".into());
+        return Err("Not an TidyLogic workspace".into());
     }
     if w.version > 1 {
-        return Err("This workspace needs a newer version of Open Logic.".into());
+        return Err("This workspace needs a newer version of TidyLogic.".into());
     }
     Ok(w)
 }
@@ -123,13 +124,13 @@ impl App {
 
     /// Remember the workspace for the next start (not from screenshots and tests).
     pub(super) fn remember_workspace(&self) {
-        if self.screenshot.is_none() {
-            let _ = std::fs::create_dir_all(theme::config_dir());
+        if self.live {
+            let _ = std::fs::create_dir_all(settings::folder());
             let _ = write(&last_file(), &self.workspace());
         }
     }
     pub(super) fn restore_workspace(&mut self) {
-        if self.screenshot.is_some() || !last_file().exists() {
+        if !self.live || !last_file().exists() {
             return;
         }
         let problems = read(&last_file()).map(|w| self.apply_workspace(w)).unwrap_or_else(|e| vec![e]);
@@ -148,37 +149,37 @@ impl App {
         self.toast(ctx, msg);
     }
 
-    pub(super) fn workspace_menu(&mut self, ui: &mut Ui) {
-        let busy = self.runner.is_running() || self.opening.is_some();
-        ui.menu_button("Workspaces", |ui| {
-            if ui.button("Save workspace…").on_hover_text("Capture settings, channel names and analysers").clicked() {
-                ui.close();
-                let _ = std::fs::create_dir_all(folder());
-                if let Some(p) = rfd::FileDialog::new().add_filter("Open Logic workspace", &[EXT]).set_directory(folder()).set_file_name(format!("workspace.{EXT}")).save_file() {
-                    let r = write(&p, &self.workspace());
-                    self.toast(ui.ctx(), r.map(|_| "Workspace saved".to_string()).unwrap_or_else(|e| e));
-                }
+    /// Says true when something was picked.
+    pub(super) fn workspace_menu(&mut self, ui: &mut Ui, ctx: &egui::Context) -> bool {
+        let free = !self.runner.is_running() && self.opening.is_none();
+        let dialog = || {
+            let _ = std::fs::create_dir_all(folder());
+            rfd::FileDialog::new().add_filter("TidyLogic workspace", &[EXT]).set_directory(folder())
+        };
+        if look::menu_item(ui, true, "Save a workspace\u{2026}") {
+            if let Some(p) = dialog().set_file_name(format!("workspace.{EXT}")).save_file() {
+                let r = write(&p, &self.workspace());
+                self.toast(ctx, r.map(|_| "Workspace saved".to_string()).unwrap_or_else(|e| e));
             }
-            ui.add_enabled_ui(!busy, |ui| {
-                if ui.button("Open workspace…").clicked() {
-                    ui.close();
-                    let _ = std::fs::create_dir_all(folder());
-                    if let Some(p) = rfd::FileDialog::new().add_filter("Open Logic workspace", &[EXT]).set_directory(folder()).pick_file() {
-                        self.load_workspace(ui.ctx(), &p);
-                    }
-                }
-                let saved = list();
-                if !saved.is_empty() {
-                    ui.separator();
-                }
-                for (name, path) in saved {
-                    if ui.button(name).clicked() {
-                        ui.close();
-                        self.load_workspace(ui.ctx(), &path);
-                    }
-                }
-            });
-        });
+            return true;
+        }
+        if look::menu_item(ui, free, "Open a workspace\u{2026}") {
+            if let Some(p) = dialog().pick_file() {
+                self.load_workspace(ctx, &p);
+            }
+            return true;
+        }
+        let saved = list();
+        if saved.is_empty() {
+            return false;
+        }
+        tidy_ui::rule(ui);
+        let area = egui::ScrollArea::vertical().id_salt("workspaces").max_height(8.0 * tidy_ui::size::ROW);
+        let picked = area.show(ui, |ui| saved.iter().find(|(name, _)| look::menu_item(ui, free, name))).inner;
+        if let Some((_, path)) = picked {
+            self.load_workspace(ctx, path);
+        }
+        picked.is_some()
     }
 }
 
@@ -187,8 +188,7 @@ mod tests {
     use super::*;
 
     fn app() -> App {
-        let cc = eframe::CreationContext::_new_kittest(egui::Context::default());
-        App::new(&cc, Some(PathBuf::from("unused.png")))
+        App::new(&egui::Context::default(), Vec::new(), false, Default::default())
     }
 
     #[test]
@@ -204,7 +204,7 @@ mod tests {
         for k in crate::analysers::KINDS {
             a.analysers.push(Instance::new(k));
         }
-        let path = std::env::temp_dir().join(format!("open-logic-ws-{}.{EXT}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("tidylogic-ws-{}.{EXT}", std::process::id()));
         write(&path, &a.workspace()).unwrap();
         // over an existing file too
         write(&path, &a.workspace()).unwrap();
@@ -228,7 +228,7 @@ mod tests {
         w.analysers = serde_json::from_str(r#"[{"kind":"Nope","settings":{},"display":"Hex","on_graph":true},{"kind":"SPI","settings":{"bits":999},"display":"Hex","on_graph":true}]"#).unwrap();
         assert_eq!(a.apply_workspace(w).len(), 1);
         assert_eq!((a.names.len(), a.hidden.len(), a.mode_idx, a.trig_ch, a.rate, a.buffer_s, a.analysers.len()), (8, 8, 2, 7, 24_000_000, 0.01, 1));
-        let path = std::env::temp_dir().join(format!("open-logic-bad-{}.{EXT}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("tidylogic-bad-{}.{EXT}", std::process::id()));
         std::fs::write(&path, "{").unwrap();
         assert!(read(&path).is_err());
         let _ = std::fs::remove_file(&path);
