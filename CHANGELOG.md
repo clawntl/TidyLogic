@@ -5,6 +5,8 @@ turns that heading into the new version, and the section becomes the release not
 
 ## Unreleased
 
+## v0.2.0 (2026-12-31)
+
 - **New name: TidyLogic.** Open Logic is now called TidyLogic, to go with our other apps. Your settings and workspaces
   come along, and captures and workspaces you saved still open.
 - **New look**, shared with our other apps: a list of pages at the left, one bar with the analyser's state at the

@@ -1,6 +1,6 @@
 [package]
 name = "tidylogic"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Open-source logic analyser software (Rust + egui) for FX2 logic analysers"
 repository = "https://github.com/clawntl/TidyLogic"
