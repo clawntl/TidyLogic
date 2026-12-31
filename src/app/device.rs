@@ -61,12 +61,12 @@ impl App {
         for (name, value) in &details {
             tidy_ui::rule(ui);
             let old = name == "Firmware" && *value != bundled;
-            let hint = if old { format!("This version of Open Logic brings {bundled}") } else { String::new() };
+            let hint = if old { format!("This version of TidyLogic brings {bundled}") } else { String::new() };
             tidy_ui::row(ui, name, &hint, |ui| look::text(ui, value, if old { Tone::Warning } else { Tone::Plain }));
         }
         ui.add_space(8.0);
         tidy_ui::title(ui, "Firmware");
-        tidy_ui::note(ui, &format!("Open Logic brings version {bundled} and loads it into the chip's memory by itself. Unplugging clears it. Nothing is written to the board's EEPROM."));
+        tidy_ui::note(ui, &format!("TidyLogic brings version {bundled} and loads it into the chip's memory by itself. Unplugging clears it. Nothing is written to the board's EEPROM."));
         ui.add_space(8.0);
         let mut open = None;
         ui.horizontal(|ui| {

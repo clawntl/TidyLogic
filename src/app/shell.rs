@@ -23,10 +23,10 @@ pub enum Section {
     Help,
 }
 
-const PAGE: &str = "https://github.com/clawntl/open-logic";
+const PAGE: &str = "https://github.com/clawntl/TidyLogic";
 
 pub fn updates() -> Updates {
-    Updates::new("Open Logic", update::App::new("clawntl/open-logic", "open-logic", env!("CARGO_PKG_VERSION")))
+    Updates::new("TidyLogic", update::App::new("clawntl/TidyLogic", "tidylogic", env!("CARGO_PKG_VERSION")))
 }
 
 fn options(s: &Settings) -> Options {
@@ -214,7 +214,7 @@ impl App {
             });
         });
         tidy_ui::card(ui, Some("About"), |ui| {
-            tidy_ui::row(ui, "Open Logic", concat!("Version ", env!("CARGO_PKG_VERSION"), ", AGPL-3.0-or-later"), |ui| {
+            tidy_ui::row(ui, "TidyLogic", concat!("Version ", env!("CARGO_PKG_VERSION"), ", AGPL-3.0-or-later"), |ui| {
                 if tidy_ui::button(ui, "View on GitHub", Button::Normal).clicked() {
                     self.browse(PAGE);
                 }

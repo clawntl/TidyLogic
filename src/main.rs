@@ -1,4 +1,4 @@
-//! Open Logic — an open-source logic analyser app in Rust.
+//! TidyLogic — an open-source logic analyser app in Rust.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod analysers;
@@ -27,10 +27,10 @@ fn main() -> eframe::Result<()> {
     let restart = app::Restart::default();
     let left = restart.clone();
     // Not `one_window`: two analysers are used from two windows.
-    let result = tidy_app::Start::new("Open Logic", "open-logic")
+    let result = tidy_app::Start::new("TidyLogic", "tidylogic")
         .size([1440.0, 900.0], [1060.0, 640.0])
         .icon(include_bytes!("../assets/icon-256.png"))
-        .running("OpenLogic.Running")
+        .running("TidyLogic.Running")
         .shot(shot)
         .run(move |cc| {
             tidy_ui::theme::install(&cc.egui_ctx);
@@ -39,7 +39,7 @@ fn main() -> eframe::Result<()> {
     // Only now, with the old window and its analyser closed.
     if let Some(updates) = restart.take() {
         if let Err(e) = updates.restart() {
-            eprintln!("open-logic: {e}");
+            eprintln!("tidylogic: {e}");
         }
     }
     result

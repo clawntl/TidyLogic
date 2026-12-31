@@ -33,10 +33,11 @@ impl Default for Settings {
     }
 }
 
-/// Settings and workspaces: `%APPDATA%\OpenLogic`, `~/.config/OpenLogic` or
-/// `~/Library/Application Support/OpenLogic`.
+/// Settings and workspaces: `%APPDATA%\TidyLogic`, `~/.config/TidyLogic` or
+/// `~/Library/Application Support/TidyLogic`. The app was called Open Logic before; what is in that
+/// folder comes along.
 pub fn folder() -> PathBuf {
-    Folders::new("OpenLogic").settings().unwrap_or_else(|| PathBuf::from("OpenLogic"))
+    Folders::new("TidyLogic").formerly("OpenLogic").settings().unwrap_or_else(|| PathBuf::from("TidyLogic"))
 }
 
 /// The settings. The first time, those of version 0.1 are taken over.
@@ -67,7 +68,7 @@ mod tests {
 
     #[test]
     fn old_choices_are_kept() {
-        let dir = std::env::temp_dir().join(format!("open-logic-settings-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("tidylogic-settings-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         assert_eq!(before(&dir), Settings::default());
         std::fs::write(dir.join("theme.txt"), "light").unwrap();

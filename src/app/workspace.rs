@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 
 const EXT: &str = "olworkspace";
+/// From when the app was called Open Logic. Never change it: files that people have say so.
 const FORMAT: &str = "open-logic-workspace";
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -42,10 +43,10 @@ fn read(path: &Path) -> Result<Workspace, String> {
     let s = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
     let w: Workspace = serde_json::from_str(&s).map_err(|e| format!("Not a workspace file: {e}"))?;
     if w.format != FORMAT {
-        return Err("Not an Open Logic workspace".into());
+        return Err("Not an TidyLogic workspace".into());
     }
     if w.version > 1 {
-        return Err("This workspace needs a newer version of Open Logic.".into());
+        return Err("This workspace needs a newer version of TidyLogic.".into());
     }
     Ok(w)
 }
@@ -153,7 +154,7 @@ impl App {
         let free = !self.runner.is_running() && self.opening.is_none();
         let dialog = || {
             let _ = std::fs::create_dir_all(folder());
-            rfd::FileDialog::new().add_filter("Open Logic workspace", &[EXT]).set_directory(folder())
+            rfd::FileDialog::new().add_filter("TidyLogic workspace", &[EXT]).set_directory(folder())
         };
         if look::menu_item(ui, true, "Save a workspace\u{2026}") {
             if let Some(p) = dialog().set_file_name(format!("workspace.{EXT}")).save_file() {
@@ -203,7 +204,7 @@ mod tests {
         for k in crate::analysers::KINDS {
             a.analysers.push(Instance::new(k));
         }
-        let path = std::env::temp_dir().join(format!("open-logic-ws-{}.{EXT}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("tidylogic-ws-{}.{EXT}", std::process::id()));
         write(&path, &a.workspace()).unwrap();
         // over an existing file too
         write(&path, &a.workspace()).unwrap();
@@ -227,7 +228,7 @@ mod tests {
         w.analysers = serde_json::from_str(r#"[{"kind":"Nope","settings":{},"display":"Hex","on_graph":true},{"kind":"SPI","settings":{"bits":999},"display":"Hex","on_graph":true}]"#).unwrap();
         assert_eq!(a.apply_workspace(w).len(), 1);
         assert_eq!((a.names.len(), a.hidden.len(), a.mode_idx, a.trig_ch, a.rate, a.buffer_s, a.analysers.len()), (8, 8, 2, 7, 24_000_000, 0.01, 1));
-        let path = std::env::temp_dir().join(format!("open-logic-bad-{}.{EXT}", std::process::id()));
+        let path = std::env::temp_dir().join(format!("tidylogic-bad-{}.{EXT}", std::process::id()));
         std::fs::write(&path, "{").unwrap();
         assert!(read(&path).is_err());
         let _ = std::fs::remove_file(&path);
