@@ -1,4 +1,4 @@
-# Open Logic
+# TidyLogic
 
 Rust + egui logic analyser app, AGPL-3.0-or-later.
 
@@ -16,7 +16,7 @@ Rust + egui logic analyser app, AGPL-3.0-or-later.
 
 Build `cargo build --release --locked`; test `cargo test --release`.
 Hardware tests, analyser connected and other programs closed: `cargo test --release hw_ -- --ignored --test-threads=1`.
-See a UI change: `open-logic --screenshot out.png` with `--dark`/`--light`, `--demo` (the simulated analyser), `--start` (starts a capture), `--analysers`, `--device`, `--settings`, `--updates`, `--panel setup|measure|results|notes`, `--add I2C` (repeatable), `--from-0`/`--from-1`, `--click X,Y` (repeatable), `--after SECONDS`.
+See a UI change: `tidylogic --screenshot out.png` with `--dark`/`--light`, `--demo` (the simulated analyser), `--start` (starts a capture), `--analysers`, `--device`, `--settings`, `--updates`, `--panel setup|measure|results|notes`, `--add I2C` (repeatable), `--from-0`/`--from-1`, `--click X,Y` (repeatable), `--after SECONDS`.
 
 Release: write it under Unreleased in CHANGELOG.md, then Actions → Build → Run workflow.
 

@@ -1,7 +1,8 @@
 name: Build
 
-# Every push and pull request: test, and make the release files for Windows, Linux and macOS with
-# tidy-kit (what goes into them is in tidy.toml). Nothing is published.
+# Every push and pull request: test, and make the release files for Windows and Linux with tidy-kit
+# (what goes into them is in tidy.toml). Nothing is published. Not for macOS: GitHub's Macs are
+# often not to be had for hours, and then the run waits or fails.
 #
 # Releasing: Actions tab -> Build -> Run workflow, and choose which part of the version to raise. That
 # commits the version to main and publishes the release, with the notes from CHANGELOG.md.
@@ -22,4 +23,5 @@ jobs:
       contents: write
     with:
       release: ${{ inputs.release }}
+      macos: false
       apt: libudev-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libgl1-mesa-dev

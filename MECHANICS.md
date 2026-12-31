@@ -1,4 +1,4 @@
-# Mechanics sheet — Open Logic (rebuild of Saleae Logic 2.4.46)
+# Mechanics sheet — TidyLogic (rebuild of Saleae Logic 2.4.46)
 
 Sources: the original's Electron renderer (readable via its shipped source map, `dist/logic/bundle.js.map`),
 its native device library `graph_server_shared.dll` (decompiled with Ghidra in Deep mode), the bundled

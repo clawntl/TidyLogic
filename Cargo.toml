@@ -1,13 +1,13 @@
 [package]
-name = "open-logic"
+name = "tidylogic"
 version = "0.1.0"
 edition = "2021"
 description = "Open-source logic analyser software (Rust + egui) for FX2 logic analysers"
-repository = "https://github.com/clawntl/open-logic"
+repository = "https://github.com/clawntl/TidyLogic"
 license = "AGPL-3.0-or-later"
 
 [[bin]]
-name = "open-logic"
+name = "tidylogic"
 path = "src/main.rs"
 
 [dependencies]

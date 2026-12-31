@@ -1,11 +1,11 @@
-# Open Logic
+# TidyLogic
 
 ![The Capture page](docs/capture-dark.png)
 
 Logic analyser app in Rust + egui for FX2 8-channel analysers (0925:3881 "24 MHz 8CH" clones), using
 [fx2-open-logic-fw](https://github.com/clawntl/fx2-open-logic-fw). The graph follows Saleae Logic 2; everything
 around it is built with [tidy-kit](https://github.com/clawntl/tidy-kit), like
-[CAN Bench](https://github.com/clawntl/can-bench), so the apps look alike and are used the same way.
+[TidyCAN](https://github.com/clawntl/TidyCAN), so the apps look alike and are used the same way.
 
 | Page | What it is for |
 |---|---|

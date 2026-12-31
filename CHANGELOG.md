@@ -5,6 +5,8 @@ turns that heading into the new version, and the section becomes the release not
 
 ## Unreleased
 
+- **New name: TidyLogic.** Open Logic is now called TidyLogic, to go with our other apps. Your settings and workspaces
+  come along, and captures and workspaces you saved still open.
 - **New look**, shared with our other apps: a list of pages at the left, one bar with the analyser's state at the
   bottom of every page, and light and dark colours that can follow your desktop.
 - **Capture page:** the whole capture is in a strip below the graph; click or drag in it to move. Click a channel's
@@ -18,7 +20,7 @@ turns that heading into the new version, and the section becomes the release not
   install a certain version.
 - New: a **Debian / Ubuntu** package.
 - **Windows installer:** it is a new one. Version 0.1.0 cannot start it by itself: download
-  `open-logic-…-windows-x64-setup.exe` once and run it. It updates your installation and keeps your settings.
+  `tidylogic-…-windows-x64-setup.exe` once and run it. It updates your installation and keeps your settings.
 - Channels can be numbered 0–7 or 1–8.
 - App icon.
 - In-app updates.

@@ -1,4 +1,4 @@
-//! The colours that are Open Logic's own: those of the channels and of the measured ranges, the same
+//! The colours that are TidyLogic's own: those of the channels and of the measured ranges, the same
 //! in the graph, the lists and the menus.
 
 use eframe::egui::Color32;

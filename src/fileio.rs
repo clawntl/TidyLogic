@@ -14,8 +14,11 @@ pub struct CaptureFile {
     pub capture: Capture,
 }
 
+/// From when the app was called Open Logic. Never change it: files that people have say so.
+const FORMAT: &str = "open-logic-capture";
+
 pub fn save(path: &Path, cap: &Capture, names: &[String], notes: &str) -> Result<(), String> {
-    let f = CaptureFile { format: "open-logic-capture".into(), version: 1, names: names.to_vec(), notes: notes.into(), capture: cap.clone() };
+    let f = CaptureFile { format: FORMAT.into(), version: 1, names: names.to_vec(), notes: notes.into(), capture: cap.clone() };
     let file = std::fs::File::create(path).map_err(|e| e.to_string())?;
     serde_json::to_writer(std::io::BufWriter::new(file), &f).map_err(|e| e.to_string())
 }
@@ -23,8 +26,8 @@ pub fn save(path: &Path, cap: &Capture, names: &[String], notes: &str) -> Result
 pub fn load(path: &Path) -> Result<CaptureFile, String> {
     let file = std::fs::File::open(path).map_err(|e| e.to_string())?;
     let f: CaptureFile = serde_json::from_reader(std::io::BufReader::new(file)).map_err(|e| format!("Not a capture file: {e}"))?;
-    if f.format != "open-logic-capture" {
-        return Err("Not an Open Logic capture".into());
+    if f.format != FORMAT {
+        return Err("Not an TidyLogic capture".into());
     }
     Ok(f)
 }

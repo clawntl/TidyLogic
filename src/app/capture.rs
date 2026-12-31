@@ -50,7 +50,7 @@ impl App {
 
     /// Says true when something was picked.
     fn file_menu(&mut self, ui: &mut Ui, ctx: &egui::Context) -> bool {
-        let filter = |d: rfd::FileDialog| d.add_filter("Open Logic capture", &["olcap"]);
+        let filter = |d: rfd::FileDialog| d.add_filter("TidyLogic capture", &["olcap"]);
         if look::menu_item(ui, true, "Open a capture\u{2026}") {
             if let Some(p) = filter(rfd::FileDialog::new()).pick_file() {
                 self.open_capture(ctx, p);
